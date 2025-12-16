@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESP32火灾报警系统</title>
+  
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <div id="app">
+    <h1>ESP32火灾报警系统</h1>
+    <p class="subtitle">Fire Alarm System</p>
+    
+    <!-- MQTT状态显示 -->
+    <div class="mqtt-status" id="mqttStatus">
+      <span class="status-dot"></span>
+      <span>MQTT 未连接</span>
+    </div>
+    
+    <!-- 系统状态显示 -->
+    <div class="system-status">
+      <div class="status-indicator normal" id="statusIndicator">✅</div>
+      <div class="status-text" id="statusText">系统正常</div>
+    </div>
+    
+    <!-- 传感器状态 -->
+    <div class="sensor-status">
+      <div class="sensor-item">
+        <div class="sensor-icon">💨</div>
+        <div class="sensor-info">
+          <div class="sensor-name">烟雾传感器</div>
+          <div class="sensor-value" id="smokeValue">正常</div>
+        </div>
+      </div>
+      <div class="sensor-item">
+        <div class="sensor-icon">🔥</div>
+        <div class="sensor-info">
+          <div class="sensor-name">火焰传感器</div>
+          <div class="sensor-value" id="flameValue">正常</div>
+        </div>
+      </div>
+      <div class="sensor-item">
+        <div class="sensor-icon">📊</div>
+        <div class="sensor-info">
+          <div class="sensor-name">报警置信度</div>
+          <div class="sensor-value" id="confidenceValue">0%</div>
+        </div>
+      </div>
+      <div class="sensor-item">
+        <div class="sensor-icon">🚿</div>
+        <div class="sensor-info">
+          <div class="sensor-name">喷头状态</div>
+          <div class="sensor-value" id="sprayerValue">关闭</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 控制按钮 -->
+    <div class="control-buttons">
+      <button class="control-btn" id="sprayControlBtn">手动控制喷头</button>
+    </div>
+    
+    <!-- 信息区域 -->
+    <div class="info-sections">
+      <!-- 系统日志 -->
+      <div class="info-section">
+        <h3>系统日志</h3>
+        <div class="message-log" id="messageLog">
+          <p>系统已启动...</p>
+        </div>
+      </div>
+      
+      <!-- 报警记录 -->
+      <div class="info-section">
+        <h3>报警记录</h3>
+        <div class="alarm-log" id="alarmLog">
+          <p class="empty-log">暂无报警记录</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+<script src="./assets/mqtt.min.js"></script>
+<script type="module" src="./src/app.ts"></script>
+</html>
